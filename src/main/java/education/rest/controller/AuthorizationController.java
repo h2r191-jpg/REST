@@ -21,7 +21,10 @@ public class AuthorizationController {
 
         this.service = service;
     }
-        /** Оставил с первого задания */
+
+    /**
+     * Оставил с первого задания
+     */
 //    @GetMapping("/authorize")
 //    public List<Authorities> getAuthorities(
 //            @RequestParam("user") String user,
@@ -33,8 +36,10 @@ public class AuthorizationController {
 //        return service.getAuthorities(userDto);
 //    }
     @GetMapping("/authorize")
-    public List<Authorities> getAuthorities(@Valid @ModelAttribute User user) {
-        return service.getAuthorities(user);
+    public List<Authorities> getAuthorities(
+            @RequestParam("username") String username,
+            @RequestParam("password") String password) {
+        return service.getAuthorities(username, password);
     }
 
 }
