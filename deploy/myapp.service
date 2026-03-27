@@ -1,0 +1,32 @@
+[Unit]
+Description=Spring Boot Auth API (Gradle)
+Documentation=https://github.com/h2r191-jpg/REST
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=0
+
+# Остановка старого контейнера
+ExecStartPre=/usr/bin/docker stop myapp || true
+ExecStartPre=/usr/bin/docker rm myapp || true
+
+# Запуск контейнера
+ExecStart=/usr/bin/docker run --name myapp \
+  --memory=512m \
+  --publish 8080:8080 \
+  --restart unless-stopped \
+  myapp:latest
+
+# Остановка
+ExecStop=/usr/bin/docker stop myapp
+ExecStopPost=/usr/bin/docker rm myapp || true
+
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
